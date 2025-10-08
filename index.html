@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>De'ovyun LeRouge — Web Developer & Designer</title>
+  <meta name="description" content="Portfolio of De'ovyun LeRouge: front‑end web development (HTML, CSS, JavaScript) and Adobe Creative Suite design projects." />
+  <meta property="og:title" content="De'ovyun LeRouge — Web Developer & Designer" />
+  <meta property="og:description" content="Front‑end projects, UI/UX mockups, and Adobe Creative Suite work." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta name="theme-color" content="#4B2E83" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Site logo">De’ovyun <span>LeRouge</span></div>
+      <nav aria-label="Primary">
+        <a href="#projects">Web Projects</a>
+        <a href="#designs">Adobe Designs</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div>
+        <h1>Web Developer & Digital Designer</h1>
+        <p>I build accessible, responsive interfaces with <strong>HTML5</strong>, <strong>CSS3</strong>, and <strong>JavaScript</strong>, and I design polished visuals and mockups with <strong>Adobe Creative Suite</strong>. Currently teaching coding at Oberlin Magnet Middle School and pursuing a Master’s in Web Design & Online Communication (UF).</p>
+        <div class="tags" aria-label="Key skills">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">Mockups</span>
+          <span class="tag">Adobe (PS/AI/XD/ID)</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Web Projects</a>
+          <a class="btn secondary" href="#designs">View Adobe Designs</a>
+        </div>
+      </div>
+      <div class="hero-portrait" aria-hidden="true">
+        <div>Replace with your headshot or brand image (assets/portrait.jpg)</div>
+      </div>
+    </section>
+
+    <!-- WEB PROJECTS -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Featured Web Projects</h2>
+      <div class="grid" id="projectGrid" role="list"></div>
+    </section>
+
+    <!-- ADOBE DESIGNS GALLERY -->
+    <section id="designs" aria-labelledby="designs-title">
+      <h2 id="designs-title">Adobe Creative Suite Designs</h2>
+      <p class="muted">Branding, posters, mockups, and UI design. Click a tile to view.</p>
+      <div class="grid" id="designGrid" role="list"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About</h2>
+        <p>Hi! I’m De’ovyun LeRouge — a front‑end developer and coding educator. I specialize in building clean, responsive websites and turning mockups into accessible interfaces. I teach JavaScript for app & game development and HTML/CSS for web design.</p>
+        <p><strong>Education</strong>: B.S. in Information Technology (UNCP). Master of Mass Communication — Web Design & Online Communication (University of Florida, expected Spring 2026).</p>
+        <p><a class="btn" href="assets/Deovyun-LeRouge-Resume.pdf" download>Download Résumé (PDF)</a></p>
+      </div>
+      <div>
+        <h3>Capabilities</h3>
+        <ul>
+          <li>Semantic HTML, modern CSS (Flexbox, Grid), vanilla JS</li>
+          <li>Responsive layouts, accessibility, cross‑browser QA</li>
+          <li>Mockup‑to‑code workflows (Adobe XD / Figma)</li>
+          <li>Branding assets for web (logos, social graphics)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Interested in collaborating or hiring? Email me at <a href="mailto:lerouge966@gmail.com">lerouge966@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> De’ovyun LeRouge. All rights reserved.</div>
+  </footer>
+
+  <!-- Lightbox Modal for Designs -->
+  <dialog id="lightbox">
+    <div class="lightbox">
+      <header>
+        <h3 id="lb-title">Design Title</h3>
+        <form method="dialog"><button class="btn" aria-label="Close">Close</button></form>
+      </header>
+      <img id="lb-img" alt="Expanded design preview" src="" />
+      <div class="cap" id="lb-cap">Caption / tools used.</div>
+    </div>
+  </dialog>
+
+  <script>
+    // ====== QUICK CONTENT CONFIG ======
+    // Replace the placeholder items below with your real projects and designs.
+
+    const webProjects = [
+      {
+        title: "IP & Event Locator",
+        role: "Front‑End Developer",
+        tools: ["HTML5","CSS3","JavaScript"],
+        description: "Searches user IP to estimate location and lists nearby events. Responsive grid and card UI.",
+        image: "assets/projects/ip-events.jpg",
+        live: "https://your-live-link.example/", // e.g., GitHub Pages URL
+        code: "https://github.com/yourname/ip-event-locator"
+      },
+      {
+        title: "Student Web Showcase",
+        role: "Instructor / Developer",
+        tools: ["HTML5","CSS3","JavaScript"],
+        description: "Class site featuring student projects; mockups translated to semantic, responsive pages.",
+        image: "assets/projects/showcase.jpg",
+        live: "https://your-live-link.example/",
+        code: "https://github.com/yourname/student-web-showcase"
+      },
+      {
+        title: "JS Game Prototype",
+        role: "Developer",
+        tools: ["JavaScript"],
+        description: "Browser game demo using vanilla JS: sprites, scoring, and keyboard controls.",
+        image: "assets/projects/js-game.jpg",
+        live: "https://your-live-link.example/",
+        code: "https://github.com/yourname/js-game-prototype"
+      }
+    ];
+
+    const adobeDesigns = [
+      {
+        title: "Brand Identity — REACH Nonprofit",
+        caption: "Logo + social kit. Adobe Illustrator & Photoshop.",
+        thumb: "assets/designs/reach-logo-thumb.jpg",
+        full:  "assets/designs/reach-logo-full.jpg"
+      },
+      {
+        title: "Poster Series — Adoption Event",
+        caption: "Print & digital flyers. InDesign + Photoshop.",
+        thumb: "assets/designs/adoption-thumb.jpg",
+        full:  "assets/designs/adoption-full.jpg"
+      },
+      {
+        title: "UI Mockups — Cookbook App",
+        caption: "Wireframes & hi‑fi screens in Adobe XD.",
+        thumb: "assets/designs/cookbook-thumb.jpg",
+        full:  "assets/designs/cookbook-full.jpg"
+      }
+    ];
+
+    // ====== RENDERERS ======
+    const projectGrid = document.getElementById('projectGrid');
+    const designGrid  = document.getElementById('designGrid');
+
+    function pill(label){
+      const span = document.createElement('span');
+      span.className = 'pill';
+      span.textContent = label;
+      return span;
+    }
+
+    function projectCard(p){
+      const li = document.createElement('article');
+      li.className = 'card';
+      li.setAttribute('role','listitem');
+      li.innerHTML = `
+        <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.title} preview">` : ''}</div>
+        <div class="content">
+          <h3 style="margin:0 0 4px">${p.title}</h3>
+          <div class="muted" style="font-size:14px">${p.role}</div>
+          <p style="margin:8px 0 0">${p.description}</p>
+          <div class="meta" aria-label="Tools used"></div>
+        </div>
+        <div class="actions">
+          ${p.live ? `<a class="primary" href="${p.live}" target="_blank" rel="noopener">Live</a>`: ''}
+          ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener">Code</a>`: ''}
+        </div>
+      `;
+      const meta = li.querySelector('.meta');
+      p.tools?.forEach(t=> meta.appendChild(pill(t)));
+      return li;
+    }
+
+    function designCard(d){
+      const li = document.createElement('article');
+      li.className = 'card';
+      li.setAttribute('role','listitem');
+      li.innerHTML = `
+        <button style="all:unset; cursor:pointer" aria-label="Open ${d.title} in viewer">
+          <div class="thumb">${d.thumb ? `<img src="${d.thumb}" alt="${d.title} thumbnail">` : ''}</div>
+          <div class="content">
+            <h3 style="margin:0 0 6px">${d.title}</h3>
+            <div class="muted" style="font-size:14px">${d.caption}</div>
+          </div>
+        </button>
+      `;
+      li.querySelector('button').addEventListener('click', ()=> openLightbox(d));
+      return li;
+    }
+
+    webProjects.forEach(p => projectGrid.appendChild(projectCard(p)));
+    adobeDesigns.forEach(d => designGrid.appendChild(designCard(d)));
+
+    // Lightbox logic
+    const dlg = document.getElementById('lightbox');
+    function openLightbox(d){
+      document.getElementById('lb-title').textContent = d.title;
+      const img = document.getElementById('lb-img');
+      img.src = d.full || d.thumb;
+      img.alt = d.title + ' full preview';
+      document.getElementById('lb-cap').textContent = d.caption || '';
+      dlg.showModal();
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
