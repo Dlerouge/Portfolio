@@ -102,7 +102,8 @@
         <h3 id="lb-title">Design Title</h3>
         <form method="dialog"><button class="btn" aria-label="Close">Close</button></form>
       </header>
-      <img id="lb-img" alt="Expanded design preview" src="" />
+      <img id="lb-img" alt="Expanded design preview" src="" style="display:none; max-width:100%; height:auto;"/>
+      <iframe id="lb-pdf" title="PDF preview" src="" style="display:none; width:100%; height:min(70vh, 900px); border:0;"></iframe>
       <div class="cap" id="lb-cap">Caption / tools used.</div>
     </div>
   </dialog>
@@ -117,7 +118,7 @@
         role: "Full-Stack Developer",
         tools: ["HTML5","CSS3","JavaScript"],
         description: "Searches user IP to estimate location and lists nearby events. Responsive grid and card UI.",
-        image: "assets/projects/ip-events.jpg",
+        image: "assets/projects/locatorthumb.png",
         live: "https://dlerouge.github.io/com6338-10-10-lerouge-deovyun-Caudill-John-McDaniel-Chelsea/index.html",
         code: "https://github.com/Dlerouge/com6338-10-10-lerouge-deovyun-Caudill-John-McDaniel-Chelsea"
       },
@@ -130,23 +131,14 @@
         live: "https://your-live-link.example/",
         code: "https://github.com/Dlerouge/emperorsnewgroove"
       },
-      {
-        title: "JS Game Prototype",
-        role: "Developer",
-        tools: ["JavaScript"],
-        description: "Browser game demo using vanilla JS: sprites, scoring, and keyboard controls.",
-        image: "assets/projects/js-game.jpg",
-        live: "https://your-live-link.example/",
-        code: "https://github.com/yourname/js-game-prototype"
-      }
     ];
 
     const adobeDesigns = [
       {
-        title: "Brand Identity — REACH Nonprofit",
-        caption: "Logo + social kit. Adobe Illustrator & Photoshop.",
-        thumb: "assets/designs/reach-logo-thumb.jpg",
-        full:  "assets/designs/reach-logo-full.jpg"
+        title: "Infomation Packet — R.E.A.C.H. Nonprofit",
+        caption: "Packet full of information regarding the nonprofit organization, R.E.A.C.H. Our Communities. Adobe Indesign.",
+        thumb: "assets/designs/reachthumb.png",
+        pdf:  "assets/designs/ReachInfoPacket.pdf"
       },
       {
         title: "Poster Series — Adoption Event",
