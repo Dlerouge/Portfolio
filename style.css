@@ -130,13 +130,16 @@ nav a:hover {
     background:transparent;
     color:var(--brand);
 }
+.hero {
+    padding:60px 0;
+}
 .hero-portrait {
     display: grid;
     place-items: center;
 }
 .hero-portrait .headshot {
   width: 100%;
-  max-width: 220px;   /* tweak size here */
+  max-width: 300px;   /* tweak size here */
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 16px; /* make it rounded */
@@ -145,7 +148,7 @@ nav a:hover {
 
 /* If you want it a bit larger on big screens */
 @media (min-width: 900px) {
-  .hero-portrait .headshot { max-width: 260px; }
+  .hero-portrait .headshot { max-width: 350px; }
 }
 
 section{
