@@ -47,8 +47,8 @@
           <a class="btn secondary" href="#designs">View Adobe Designs</a>
         </div>
       </div>
-      <div class="hero-portrait" aria-hidden="true">
-        <div>Replace with your headshot or brand image (assets/portrait.jpg)</div>
+      <div class="hero-portrait">
+        <img class="headshot" src="assets/Headshot.jpg" alt="De'ovyun LeRouge headshot" width="200" height="220">
       </div>
     </section>
 
@@ -61,7 +61,7 @@
     <!-- ADOBE DESIGNS GALLERY -->
     <section id="designs" aria-labelledby="designs-title">
       <h2 id="designs-title">Adobe Creative Suite Designs</h2>
-      <p class="muted">Branding, posters, mockups, and UI design. Click a tile to view.</p>
+      <p class="muted">Branding, book covers, mockups, and UI design. Click a tile to view.</p>
       <div class="grid" id="designGrid" role="list"></div>
     </section>
 
@@ -71,7 +71,7 @@
         <h2 id="about-title">About</h2>
         <p>Hi! I’m De’ovyun LeRouge — a front‑end developer and coding educator. I specialize in building clean, responsive websites and turning mockups into accessible interfaces. I teach JavaScript for app & game development and HTML/CSS for web design.</p>
         <p><strong>Education</strong>: B.S. in Information Technology (UNCP). Master of Mass Communication — Web Design & Online Communication (University of Florida, expected Spring 2026).</p>
-        <p><a class="btn" href="assets/Deovyun-LeRouge-Resume.pdf" download>Download Résumé (PDF)</a></p>
+        <p><a class="btn" href="assets/Deovyun-LeRouge-Resume-2025.pdf" download>Download Résumé (PDF)</a></p>
       </div>
       <div>
         <h3>Capabilities</h3>
@@ -109,117 +109,142 @@
   </dialog>
 
   <script>
-    // ====== QUICK CONTENT CONFIG ======
-    // Replace the placeholder items below with your real projects and designs.
 
-    const webProjects = [
-      {
-        title: "IP & Event Locator",
-        role: "Full-Stack Developer",
-        tools: ["HTML5","CSS3","JavaScript"],
-        description: "Searches user IP to estimate location and lists nearby events. Responsive grid and card UI.",
-        image: "assets/projects/locatorthumb.png",
-        live: "https://dlerouge.github.io/com6338-10-10-lerouge-deovyun-Caudill-John-McDaniel-Chelsea/index.html",
-        code: "https://github.com/Dlerouge/com6338-10-10-lerouge-deovyun-Caudill-John-McDaniel-Chelsea"
-      },
-      {
-        title: "Emperor's New Groove Project",
-        role: "Front-End Developer",
-        tools: ["HTML5","CSS3","JavaScript"],
-        description: "Group project where we had to create a webpage about a show or Movie. I worked on the Characters page.",
-        image: "assets/projects/engthumb.png",
-        live: "https://your-live-link.example/",
-        code: "https://github.com/Dlerouge/emperorsnewgroove"
-      },
-    ];
+  // ====== QUICK CONTENT CONFIG ======
+  const webProjects = [
+    {
+      title: "IP & Event Locator",
+      role: "Full-Stack Developer",
+      tools: ["HTML5","CSS3","JavaScript"],
+      description: "Searches user IP to estimate location and lists nearby events. Responsive grid and card UI.",
+      image: "assets/projects/locatorthumb.png",
+      live: "https://dlerouge.github.io/com6338-10-10-lerouge-deovyun-Caudill-John-McDaniel-Chelsea/index.html",
+      code: "https://github.com/Dlerouge/com6338-10-10-lerouge-deovyun-Caudill-John-McDaniel-Chelsea"
+    },
+    {
+      title: "Emperor's New Groove Project",
+      role: "Front-End Developer",
+      tools: ["HTML5","CSS3"],
+      description: "Group project where we had to create a webpage about a show or Movie. I worked on the Characters page.",
+      image: "assets/projects/engthumb.png",
+      live: "https://your-live-link.example/",
+      code: "https://github.com/Dlerouge/emperorsnewgroove"
+    },
+  ];
 
-    const adobeDesigns = [
-      {
-        title: "Infomation Packet — R.E.A.C.H. Nonprofit",
-        caption: "Packet full of information regarding the nonprofit organization, R.E.A.C.H. Our Communities. Adobe Indesign.",
-        thumb: "assets/designs/reachthumb.png",
-        pdf:  "assets/designs/ReachInfoPacket.pdf"
-      },
-      {
-        title: "Poster Series — Adoption Event",
-        caption: "Print & digital flyers. InDesign + Photoshop.",
-        thumb: "assets/designs/adoption-thumb.jpg",
-        full:  "assets/designs/adoption-full.jpg"
-      },
-      {
-        title: "UI Mockups — Cookbook App",
-        caption: "Wireframes & hi‑fi screens in Adobe XD.",
-        thumb: "assets/designs/cookbook-thumb.jpg",
-        full:  "assets/designs/cookbook-full.jpg"
-      }
-    ];
-
-    // ====== RENDERERS ======
-    const projectGrid = document.getElementById('projectGrid');
-    const designGrid  = document.getElementById('designGrid');
-
-    function pill(label){
-      const span = document.createElement('span');
-      span.className = 'pill';
-      span.textContent = label;
-      return span;
+  // Add `pdf` to any item that should open as a PDF
+  const adobeDesigns = [
+    {
+      title: "Infomation Packet — R.E.A.C.H. Nonprofit",
+      caption: "Packet full of information regarding the nonprofit organization, R.E.A.C.H. Our Communities. Adobe Indesign.",
+      thumb: "assets/designs/reachthumb.png",
+      pdf:  "assets/designs/ReachInfoPacket.pdf"
+    },
+    {
+      title: "Portiko Technologies — Company Branding",
+      caption: "Logo, Letter Heading, Business Cards, Website MockUp. Adobe Illustrator.",
+      thumb: "assets/designs/portikotechlogo.png",
+      pdf:  "assets/designs/Lerouge_FinalProjectSummer2025.pdf"
+    },
+    {
+      title: "Book Cover - Redesign",
+      caption: "Redesigned Book Cover for Wooing the Witch Queen. Adobe Photoshop;",
+      thumb: "assets/designs/BookCover.png",
+      full:  "assets/designs/lerouge_project1partII.jpg"
     }
+  ];
 
-    function projectCard(p){
-      const li = document.createElement('article');
-      li.className = 'card';
-      li.setAttribute('role','listitem');
-      li.innerHTML = `
-        <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.title} preview">` : ''}</div>
+  // ====== RENDERERS ======
+  const projectGrid = document.getElementById('projectGrid');
+  const designGrid  = document.getElementById('designGrid');
+
+  function pill(label){
+    const span = document.createElement('span');
+    span.className = 'pill';
+    span.textContent = label;
+    return span;
+  }
+
+  function projectCard(p){
+    const li = document.createElement('article');
+    li.className = 'card';
+    li.setAttribute('role','listitem');
+    li.innerHTML = `
+      <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.title} preview">` : ''}</div>
+      <div class="content">
+        <h3 style="margin:0 0 4px">${p.title}</h3>
+        <div class="muted" style="font-size:14px">${p.role}</div>
+        <p style="margin:8px 0 0">${p.description}</p>
+        <div class="meta" aria-label="Tools used"></div>
+      </div>
+      <div class="actions">
+        ${p.live ? `<a class="primary" href="${p.live}" target="_blank" rel="noopener">Live</a>`: ''}
+        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener">Code</a>`: ''}
+      </div>
+    `;
+    const meta = li.querySelector('.meta');
+    p.tools?.forEach(t=> meta.appendChild(pill(t)));
+    return li;
+  }
+
+  function designCard(d){
+    const li = document.createElement('article');
+    li.className = 'card';
+    li.setAttribute('role','listitem');
+
+    const pdfBadge = d.pdf ? `<span class="pdfBadge" aria-hidden="true" style="position:absolute;right:8px;top:8px;background:#0009;color:#fff;font-size:12px;padding:4px 6px;border-radius:6px;">PDF</span>` : '';
+
+    li.innerHTML = `
+      <button style="all:unset; cursor:pointer" aria-label="Open ${d.title} in viewer">
+        <div class="thumb" style="position:relative;">
+          ${d.thumb ? `<img src="${d.thumb}" alt="${d.title} thumbnail">` : '<div style="height:100%;display:grid;place-items:center;background:#eee;color:#666;">Preview</div>'}
+          ${pdfBadge}
+        </div>
         <div class="content">
-          <h3 style="margin:0 0 4px">${p.title}</h3>
-          <div class="muted" style="font-size:14px">${p.role}</div>
-          <p style="margin:8px 0 0">${p.description}</p>
-          <div class="meta" aria-label="Tools used"></div>
+          <h3 style="margin:0 0 6px">${d.title}</h3>
+          <div class="muted" style="font-size:14px">${d.caption || ''}</div>
         </div>
-        <div class="actions">
-          ${p.live ? `<a class="primary" href="${p.live}" target="_blank" rel="noopener">Live</a>`: ''}
-          ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener">Code</a>`: ''}
-        </div>
-      `;
-      const meta = li.querySelector('.meta');
-      p.tools?.forEach(t=> meta.appendChild(pill(t)));
-      return li;
+      </button>
+    `;
+    li.querySelector('button').addEventListener('click', ()=> openLightbox(d));
+    return li;
+  }
+
+  webProjects.forEach(p => projectGrid.appendChild(projectCard(p)));
+  adobeDesigns.forEach(d => designGrid.appendChild(designCard(d)));
+
+  // ====== LIGHTBOX (image or PDF) ======
+  const dlg    = document.getElementById('lightbox');
+  const lbImg  = document.getElementById('lb-img');
+  const lbPdf  = document.getElementById('lb-pdf');
+  const lbCap  = document.getElementById('lb-cap');
+  const lbTitle= document.getElementById('lb-title');
+
+  function openLightbox(d){
+    lbTitle.textContent = d.title || '';
+    lbCap.textContent   = d.caption || '';
+
+    // If a PDF is provided, show it in the iframe. Otherwise show image.
+    if (d.pdf){
+      // PDF mode
+      lbImg.style.display = 'none';
+      lbPdf.style.display = 'block';
+      // The #view=FitH helps some browsers show a friendly default zoom
+      lbPdf.src = d.pdf + '#view=FitH';
+    } else {
+      // Image mode (fallback)
+      const src = d.full || d.thumb || '';
+      lbPdf.style.display = 'none';
+      lbImg.style.display = 'block';
+      lbImg.src = src;
+      lbImg.alt = (d.title || '') + ' full preview';
     }
 
-    function designCard(d){
-      const li = document.createElement('article');
-      li.className = 'card';
-      li.setAttribute('role','listitem');
-      li.innerHTML = `
-        <button style="all:unset; cursor:pointer" aria-label="Open ${d.title} in viewer">
-          <div class="thumb">${d.thumb ? `<img src="${d.thumb}" alt="${d.title} thumbnail">` : ''}</div>
-          <div class="content">
-            <h3 style="margin:0 0 6px">${d.title}</h3>
-            <div class="muted" style="font-size:14px">${d.caption}</div>
-          </div>
-        </button>
-      `;
-      li.querySelector('button').addEventListener('click', ()=> openLightbox(d));
-      return li;
-    }
+    dlg.showModal();
+  }
 
-    webProjects.forEach(p => projectGrid.appendChild(projectCard(p)));
-    adobeDesigns.forEach(d => designGrid.appendChild(designCard(d)));
-
-    // Lightbox logic
-    const dlg = document.getElementById('lightbox');
-    function openLightbox(d){
-      document.getElementById('lb-title').textContent = d.title;
-      const img = document.getElementById('lb-img');
-      img.src = d.full || d.thumb;
-      img.alt = d.title + ' full preview';
-      document.getElementById('lb-cap').textContent = d.caption || '';
-      dlg.showModal();
-    }
-
-    // Footer year
-    document.getElementById('year').textContent = new Date().getFullYear();
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

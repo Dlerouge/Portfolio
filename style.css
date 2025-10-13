@@ -131,12 +131,21 @@ nav a:hover {
     color:var(--brand);
 }
 .hero-portrait {
-    aspect-ratio:1/1;
-    border-radius:20px;
-    background:linear-gradient(135deg, color-mix(in srgb, var(--brand) 20%, transparent), color-mix(in srgb, var(--accent) 12%, transparent));
-    border:1px dashed var(--border);
-    display:grid;
-    place-items:center; color:var(--muted);
+    display: grid;
+    place-items: center;
+}
+.hero-portrait .headshot {
+  width: 100%;
+  max-width: 220px;   /* tweak size here */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px; /* make it rounded */
+  display: block;
+}
+
+/* If you want it a bit larger on big screens */
+@media (min-width: 900px) {
+  .hero-portrait .headshot { max-width: 260px; }
 }
 
 section{
